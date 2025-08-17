@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUDS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="crud">
+      <div class="head">
+        <h1>crud</h1>
+        <p>Prodcut Mangment system</p>
+      </div>
+
+      <div class="inputs">
+        <input placeholder="title" type="text" id="title" />
+
+        <div class="price">
+          <input
+            onkeyup="getTotalPrice()"
+            type="number"
+            placeholder="price"
+            id="price"
+          />
+          <input
+            onkeyup="getTotalPrice()"
+            type="number"
+            placeholder="taxes"
+            id="taxes"
+          />
+          <input
+            onkeyup="getTotalPrice()"
+            type="number"
+            placeholder="ads"
+            id="ads"
+          />
+          <input
+            onkeyup="getTotalPrice()"
+            type="number"
+            placeholder="discount"
+            id="discount"
+          />
+          <small id="total"></small>
+        </div>
+
+        <input placeholder="count" type="number" id="count" />
+        <input placeholder="category" type="text" id="category" />
+        <button id="submit">Create</button>
+      </div>
+
+      <div class="outputs"></div>
+      <input  onkeyup="searchData(this.value)"  type="text" placeholder="Search" id="search" />
+
+      <div class="searchBlocks">
+        <button onclick="getSearshMode(this.id)" id="searchTitle">Search By Title</button>
+        <button onclick="getSearshMode(this.id)" id="searchCategory">Search By Category</button>
+      </div>
+
+      <div id="deleteAll"></div>
+      <table>
+        <tr>
+          <th>id</th>
+          <th>title</th>
+          <th>price</th>
+          <th>taxes</th>
+          <th>ads</th>
+          <th>discount</th>
+          <th>total</th>
+          <th>caregory</th>
+          <th>update</th>
+          <th>delete</th>
+        </tr>
+
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
